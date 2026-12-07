@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HOLLA Home: The Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F1EA; --paper:#FFFDF9; --ink:#17120F; --mute:#6E655D; --line:#E4DBCF;
+  --clay:#C9644B; --clay-soft:#F2D5CB; --forest:#1E3A34; --sage:#DCE5DC; --sand:#EADFCF;
+  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14110F;--paper:#1D1916;--ink:#F4EEE6;--mute:#A89E94;--line:#2E2823;--clay:#E0836B;--clay-soft:#3A2620;--forest:#DCE5DC;--sage:#22302B;--sand:#2A231D}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.12;margin:0}
+h1{font-size:clamp(34px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+h3{font-size:22px;margin-bottom:6px}
+em{font-style:italic;color:var(--clay)}
+p{margin:10px 0}
+.wrap h2{margin-top:44px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700}
+
+/* layout */
+.shell{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:28px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px;background:var(--bg)}
+.logo{height:46px;width:auto;align-self:flex-start}
+.logo.dark{display:none}
+@media (prefers-color-scheme:dark){.logo.light{display:none}.logo.dark{display:block}}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:baseline;padding:10px 12px;border-radius:10px;color:var(--mute);font-weight:500;font-size:15px}
+nav button span{font-family:var(--serif);font-size:13px;opacity:.7;min-width:20px}
+nav button:hover{background:var(--sand);color:var(--ink)}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
+nav button:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.ask{margin-top:auto;background:var(--forest);color:#F6F1EA;border-radius:16px;padding:16px}
+@media (prefers-color-scheme:dark){.ask{color:#14110F}}
+.ask small{display:block;opacity:.75;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ask b{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.1}
+main{min-width:0}
+.chapter{display:none;animation:in .45s ease both}
+.chapter.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.chapter{animation:none}}
+.wrap{max-width:900px;margin:0 auto;padding:56px 32px 40px}
+
+/* hero */
+.hero{position:relative;color:#fff;min-height:560px;display:flex;align-items:flex-end;background:#000 url(img/ny-cheer.jpg) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.78))}
+.hero .in{position:relative;padding:48px 32px;max-width:900px;margin:0 auto;width:100%}
+.hero h1{max-width:760px}
+.hero p{font-size:19px;max-width:640px;opacity:.92}
+.hero em{color:#F2D5CB}
+
+/* components */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:26px 0}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.05}
+.stat span{color:var(--mute);font-size:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.band{background:var(--sand);border-radius:20px;padding:26px;margin:26px 0}
+.band.green{background:var(--sage)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.photo{border-radius:18px;overflow:hidden;margin:18px 0;border:1px solid var(--line)}
+.photo img{display:block;width:100%}
+.cap{color:var(--mute);font-size:14px;margin-top:8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0}
+.shots img{width:100%;border-radius:14px;display:block;border:1px solid var(--line)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+.btn{all:unset;cursor:pointer;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 12px;position:relative;font-size:14px;line-height:1.4}
+.step b{display:block;font-family:var(--serif);font-weight:400;font-size:16px;margin-bottom:4px}
+.step i{font-style:normal;color:var(--clay);font-family:var(--serif);font-size:13px}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--clay);font-size:18px;z-index:2}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%)}}
+
+/* products */
+.prod{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0}
+.prod img{width:100%;border-radius:14px;background:#fff;display:block}
+.prod .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}
+.prod .nums div{background:var(--bg);border-radius:12px;padding:8px 10px}
+.prod .nums small{display:block;color:var(--mute);font-size:12px}
+.prod .nums b{font-family:var(--serif);font-weight:400;font-size:20px}
+.mbar{height:8px;border-radius:99px;background:var(--clay-soft);overflow:hidden;margin-top:8px}
+.mbar i{display:block;height:100%;background:var(--clay)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--sage);color:var(--forest);margin-bottom:6px}
+.tag.new{background:var(--clay-soft);color:var(--clay)}
+@media (max-width:700px){.prod{grid-template-columns:1fr}}
+
+/* calculator */
+.bar{display:flex;height:40px;border-radius:12px;overflow:hidden;margin:12px 0}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;min-width:0;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tbl{overflow-x:auto}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.inputs label{font-size:13px;color:var(--mute);display:block;margin-bottom:2px}
+.inputs input{width:100%;padding:9px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.est{color:var(--clay)!important}
+.warn{border-left:4px solid var(--clay);background:var(--paper);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0;font-size:15px}
+ul.clean{padding-left:20px}
+ul.clean li{margin:7px 0}
+
+/* mobile */
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;gap:12px;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .logo{height:30px;flex:0 0 auto}
+  nav{flex-direction:row;gap:4px}
+  nav button{white-space:nowrap;padding:8px 12px}
+  .ask{display:none}
+  .wrap{padding:36px 18px 28px}
+  .hero{min-height:480px}.hero .in{padding:32px 18px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <img class="logo light" src="img/logo-black.svg" alt="HOLLA Hair">
+  <img class="logo dark" src="img/logo-white.svg" alt="HOLLA Hair">
+  <nav id="nav" aria-label="Chapters"></nav>
+  <div class="ask"><small>Funding to start</small><b id="askSide">$150K</b></div>
+</aside>
+
+<main>
+
+<!-- 0 OVERVIEW -->
+<section class="chapter" id="c0">
+  <div class="hero"><div class="in">
+    <div class="eyebrow" style="color:#F2D5CB">HOLLA Home · The brief</div>
+    <h1>The brand bridal hairstylists swear by, <em>now for every woman at home</em></h1>
+    <p>HOLLA already sells to professionals with almost no ads. This is the plan to open the same brand to the home user, and what it takes to start.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>~$570K</b><span>Sales in 2026 to date</span></div>
+      <div class="stat"><b>+82%</b><span>Online sales, last 90 days vs the 90 before</span></div>
+      <div class="stat"><b>~180</b><span>Tickets sold at our New York event for stylists</span></div>
+      <div class="stat"><b id="askTile">$150K</b><span>To launch HOLLA Home</span></div>
+    </div>
+    <h2>The idea in one minute</h2>
+    <p>Today HOLLA sells lightweight, travel-friendly, ergonomic hair tools to bridal and event hairstylists. We built a loyal community around them and sold close to $570K this year, almost entirely without paid advertising.</p>
+    <p>The home user wants the same results without paying for a blowout every time. She gets the pro tools, plus a library of tutorials taught by the hairstylists who style brides. We launch with the products we already have, add one new tool and two simple consumables, and put real money behind ads for the first time.</p>
+    <div class="band"><div class="eyebrow">Target</div><h3 style="font-size:28px;margin-top:6px">About $500K in sales in the first 3 months, then growing toward $500K a month</h3></div>
+    <div class="pager"><span></span><button class="btn" data-go="1">Start with HOLLA today →</button></div>
+  </div>
+</section>
+
+<!-- 1 TODAY -->
+<section class="chapter" id="c1">
+  <div class="wrap">
+    <div class="eyebrow">Chapter 1</div>
+    <h1 style="font-size:clamp(32px,4.4vw,48px);margin:6px 0 12px">HOLLA today: built on a community, not on ads</h1>
+    <p>HOLLA Hair makes lightweight, travel-friendly, ergonomic hair tools for bridal and event hairstylists. The founder, Hadas, was a bridal hairstylist for years and styled 782 brides. She built HOLLA because the tools she used all day were heavy, bulky and hard on the wrist and shoulder.</p>
+    <div class="stats">
+      <div class="stat"><b>~$390K</b><span>Online store sales in 2026 (Shopify), without event tickets</span></div>
+      <div class="stat"><b>$181K</b><span>Events and community in 2026 (Stripe), up from $42.3K in 2025</span></div>
+      <div class="stat"><b>~$570K</b><span>Total 2026 to date</span></div>
+    </div>
+    <h2>What makes the tools different</h2>
+    <div class="grid2">
+      <div class="card"><h3>Lightweight</h3><p>Easier on the wrist and shoulder through long working days.</p></div>
+      <div class="card"><h3>Compact for travel</h3><p>Stylists work on location, in a different place every time.</p></div>
+      <div class="card"><h3>Ergonomic</h3><p>Designed for intensive daily use.</p></div>
+    </div>
+    <p>The line started with the crimper and now includes curling irons, hair dryers and brushes. Customers and shipping reach almost every country.</p>
+
+    <h2>More than a tool brand</h2>
+    <ul class="clean">
+      <li><b>A community</b> of stylists in New York, Australia and Los Angeles, with Europe next.</li>
+      <li><b>HOLLA Academy:</b> detailed hairstyle tutorials taught by leading bridal stylists, sold on the same store.</li>
+      <li><b>Events and perks</b> for the community.</li>
+    </ul>
+    <div class="photo"><img src="img/ny-room.jpg" alt="HOLLA event in New York, a full room of hairstylists"></div>
+    <p class="cap">Our New York event for stylists. It sold out fast, with close to 180 tickets and about $130K in ticket revenue. The stylists in our community sold most of the tickets for us.</p>
+
+    <h2>The asset we are building on</h2>
+    <div class="grid2">
+      <div class="card"><h3>Proof people pay</h3><p>A community that buys premium tools, courses and high-priced event tickets.</p></div>
+      <div class="card"><h3>Credibility</h3><p>The professionals who style brides use and recommend the product.</p></div>
+      <div class="card"><h3>A reachable audience</h3><p>The same stylists can promote a home line to their own clients as affiliates.</p></div>
+    </div>
+
+    <h2>The numbers, from our dashboards</h2>
+    <div class="shots">
+      <figure style="margin:0"><img src="img/shopify-90days.jpg" alt="Shopify dashboard, last 90 days"><div class="cap">Shopify, Sep 8 to Nov 27, 2026: total sales $135,000 (+82%), 317 orders (+33%)</div></figure>
+      <figure style="margin:0"><img src="img/stripe-gross-volume.jpg" alt="Stripe gross volume 2025 vs 2026"><div class="cap">Stripe gross volume: $42.3K in 2025 vs $181K in 2026 (+328.6%)</div></figure>
+    </div>
+    <div class="pager"><button class="btn ghost" data-go="0">← Overview</button><button class="btn" data-go="2">The opportunity →</button></div>
+  </div>
+</section>
+
+<!-- 2 STRATEGY -->
+<section class="chapter" id="c2">
+  <div class="wrap">
+    <div class="eyebrow">Chapter 2</div>
+    <h1 style="font-size:clamp(32px,4.4vw,48px);margin:6px 0 12px">The plan for the home user: <em>professional hair at home</em></h1>
+    <p>The woman who wants great hair without a salon visit every time gets the exact tools the pros use, and a library that shows her how. She saves on blowouts and gets results she can repeat.</p>
+
+    <h2>How the community turns into customers</h2>
+    <div class="flow">
+      <div class="step"><i>1</i><b>Our stylists</b>Loyal community, already ambassadors</div>
+      <div class="step"><i>2</i><b>Affiliates and creators</b>Commission first, mainly through Trybe</div>
+      <div class="step"><i>3</i><b>Tutorials and hair quiz</b>Type, occasion, style</div>
+      <div class="step"><i>4</i><b>Tools</b>Curlers, brush, dryer, electric brush</div>
+      <div class="step"><i>5</i><b>Consumables</b>Come back and reorder</div>
+    </div>
+
+    <h2>Four ways we grow</h2>
+    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
+      <div class="card"><h3>1. Meta ads, many creatives</h3><p>We test many avatars: the woman who wants volume, the one who loves the polished look, and more. We keep what lands. This needs a lot of creative, made with creators and influencers.</p></div>
+      <div class="card"><h3>2. Direct and lead ads</h3><p>Ads straight to a product, and ads that pull people in through tutorials or a hair-type quiz.</p></div>
+      <div class="card"><h3>3. Stylists as ambassadors</h3><p>Stylists who already love HOLLA promote the home line to their clients for an affiliate commission, and film tutorials with us as a partnership.</p></div>
+      <div class="card"><h3>4. Creators through Trybe and affiliate</h3><p>Mostly commission, not flat fees. A few paid one-offs where it makes sense. That keeps the model sustainable.</p></div>
+    </div>
+
+    <h2>The guidance library</h2>
+    <p>A large library of tutorials. The customer enters her hair type, the occasion, what she likes and what she wears. An algorithm suggests a few hairstyles with a step-by-step tutorial. HOLLA Pro and HOLLA Home share this library, so the two sides feed each other.</p>
+
+    <h2>What we sell</h2>
+    <div class="band green">
+      <ul class="clean" style="margin:0">
+        <li><b>Existing products first.</b> They are already developed and in stock: curling irons, Luxe Polish brush, Flex Power dryer.</li>
+        <li><b>One new tool:</b> an electric styling brush, the easiest way to do hair at home.</li>
+        <li><b>Two to four simple consumables</b> (for example a polish gel and a volume product), white label, to start with two.</li>
+        <li><b>Rule:</b> keep the line small and simple. Choose products by what people search for on Google and what is moving at Sephora.</li>
+      </ul>
+    </div>
+    <div class="pager"><button class="btn ghost" data-go="1">← HOLLA today</button><button class="btn" data-go="3">The products →</button></div>
+  </div>
+</section>
+
+<!-- 3 PRODUCTS -->
+<section class="chapter" id="c3">
+  <div class="wrap">
+    <div class="eyebrow">Chapter 3</div>
+    <h1 style="font-size:clamp(32px,4.4vw,48px);margin:6px 0 12px">The products: low cost, high margin</h1>
+    <p>Margins below are gross: retail price minus landed cost in the US. They do not include shipping to the customer, payment fees, discounts or advertising.</p>
+
+    <div class="prod"><img src="img/curler.jpg" alt="HOLLA Luxe Wave curling iron">
+      <div><span class="tag">Hero product</span><h3>Luxe Wave curling iron</h3>
+      <p>Our best-known tool. Heats fast, light in the hand, made for travel.</p>
+      <div class="nums"><div><small>Retail</small><b>$129</b></div><div><small>Landed cost</small><b>~$15</b></div><div><small>Gross margin</small><b>~88%</b></div></div>
+      <div class="mbar"><i style="width:88%"></i></div></div></div>
+
+    <div class="prod"><img src="img/polish.jpg" alt="HOLLA Luxe Polish No. 2 brush">
+      <div><span class="tag">Could go viral</span><h3>Luxe Polish N°2</h3>
+      <p>The slick-back, polished-look brush. Low price, very high margin, a natural add-on and gift.</p>
+      <div class="nums"><div><small>Retail</small><b>$29</b></div><div><small>Landed cost</small><b>~$2.50</b></div><div><small>Gross margin</small><b>~91%</b></div></div>
+      <div class="mbar"><i style="width:91%"></i></div></div></div>
+
+    <div class="prod"><img src="img/flex.jpg" alt="HOLLA Flex Power folding hair dryer">
+      <div><span class="tag">Let's see how it performs</span><h3>Flex Power hair dryer</h3>
+      <p>A folding dryer that travels well. We do not plan it as a home-user bestseller, but we have stock and will test it. If it works, it is the first product to restock for home.</p>
+      <div class="nums"><div><small>Retail</small><b>$257</b></div><div><small>Production cost</small><b>~$27+</b></div><div><small>Gross margin</small><b>up to ~89%</b></div></div>
+      <div class="mbar"><i style="width:89%"></i></div></div></div>
+
+    <div class="prod"><img src="img/crimper.jpg" alt="HOLLA Volume and Sleek crimper">
+      <div><span class="tag">Test, not the focus</span><h3>Volume &amp; Sleek crimper</h3>
+      <p>The tool that started HOLLA. The hardest for a home user without education, so we treat it as one avatar to test, not the lead.</p>
+      <div class="nums"><div><small>Retail</small><b>$134</b></div><div><small>Production cost</small><b>~$12</b></div><div><small>Gross margin</small><b>~90%</b></div></div>
+      <div class="mbar"><i style="width:90%"></i></div></div></div>
+
+    <div class="band">
+      <span class="tag new">New</span><h3>Electric styling brush</h3>
+      <p>A Dyson-style brush dryer, the easiest way to style hair at home. Optional, and the main production cost in this plan.</p>
+      <div class="grid2" style="margin:8px 0 0">
+        <div class="stat"><b>$150-200</b><span>Planned retail</span></div>
+        <div class="stat"><b>$20-30</b><span class="est">Estimated landed cost, factory quote pending</span></div>
+        <div class="stat"><b>500-1,000</b><span class="est">Minimum order, factory quote pending</span></div>
+      </div>
+    </div>
+    <div class="band green">
+      <span class="tag new">New</span><h3>Consumables</h3>
+      <p>Two to four products that run out and bring customers back, such as a polish gel and a volume product for fine hair. We start with white-label formulas, not custom development. Cost and minimums are being quoted.</p>
+    </div>
+    <div class="pager"><button class="btn ghost" data-go="2">← The plan</button><button class="btn" data-go="4">What it costs →</button></div>
+  </div>
+</section>
+
+<!-- 4 FUNDING -->
+<section class="chapter" id="c4">
+  <div class="wrap">
+    <div class="eyebrow">Chapter 4</div>
+    <h1 style="font-size:clamp(32px,4.4vw,48px);margin:6px 0 12px">What it takes to start: <em id="askH">$150K</em></h1>
+    <p>Production, content and the first month of ads, to reach about $500K of sales in the first 3 months. Change any assumption below and the numbers update.</p>
+
+    <div class="stats">
+      <div class="stat"><b id="kAsk">–</b><span>Funding ask</span></div>
+      <div class="stat"><b id="kUnits">–</b><span>Units to sell in 3 months</span></div>
+      <div class="stat"><b id="kM1">–</b><span>Month-1 sales at this ad spend and ROAS</span></div>
+      <div class="stat"><b id="kAds3">–</b><span>Ads needed over 3 months at this ROAS</span></div>
+    </div>
+
+    <h2>Where the money goes</h2>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <div class="tbl"><table id="spend"></table></div>
+
+    <h2>What we need to sell and make</h2>
+    <p>Existing HOLLA Pro stock is used first. Stock is shared with the pro business, so only part of it is counted for home.</p>
+    <div class="tbl"><table id="units"></table></div>
+
+    <div class="warn"><b>Inventory comes from HOLLA Pro.</b> The plan starts from stock HOLLA Pro already holds, so there is little upfront production for existing products, which lowers risk. If Home becomes a separate company, we need a model: either Home buys the stock at cost and Pro is restocked later, or the stock goes back to Pro. To decide with Finance.</div>
+    <div class="warn"><b>Ads after month 1.</b> At $1,000 a day, month 1 brings roughly $60K of sales at ROAS 2.0. Reaching $500K in 3 months means ads grow to several thousand dollars a day, paid from earlier sales. This ask funds month 1 only.</div>
+    <div class="warn"><b>Why ROAS matters most.</b> At ROAS 2.0, $500K of sales needs about $250K of ads. At 1.2 it needs about $417K.</div>
+
+    <h2>Change the assumptions</h2>
+    <div class="inputs" id="inputs"></div>
+    <p class="cap">Orange labels are assumptions. Costs: curler ~$15 landed and Luxe brushes ~$2.50 landed. Electric brush and consumables are estimates until factory quotes arrive. Excludes shipping to customers, payment fees, returns and affiliate commissions, which come out of sales. The buffer covers site, quiz, tools, travel, salaries and the unexpected.</p>
+    <div class="pager"><button class="btn ghost" data-go="3">← Products</button><button class="btn" data-go="5">What is still open →</button></div>
+  </div>
+</section>
+
+<!-- 5 OPEN -->
+<section class="chapter" id="c5">
+  <div class="wrap">
+    <div class="eyebrow">Chapter 5</div>
+    <h1 style="font-size:clamp(32px,4.4vw,48px);margin:6px 0 12px">What is still open</h1>
+    <p>Honest list of what we are still confirming, so nothing in this brief is a surprise later.</p>
+    <div class="grid2">
+      <div class="card"><h3>Factory quote</h3><p>Minimum order and unit cost for the electric brush. Request sent to our factory contact.</p></div>
+      <div class="card"><h3>Consumables supplier</h3><p>White-label options, unit cost and minimum quantities for the first two products.</p></div>
+      <div class="card"><h3>Inventory model</h3><p>How Home uses and repays HOLLA Pro stock if the two sides are separated.</p></div>
+      <div class="card"><h3>Ad return</h3><p>We start small to measure real return, then scale. The ask depends on how well ads convert.</p></div>
+      <div class="card"><h3>Stripe breakdown</h3><p>What sits inside the $181K of events and community revenue beyond ticket sales.</p></div>
+      <div class="card"><h3>Which products lead</h3><p>Tested through creators and ads, not decided up front.</p></div>
+    </div>
+    <div class="pager"><button class="btn ghost" data-go="4">← Funding</button><button class="btn" data-go="0">Back to overview</button></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+var CH=["Overview","HOLLA today","The plan","Products","Funding","Open items"];
+var nav=document.getElementById("nav");
+CH.forEach(function(t,i){var b=document.createElement("button");b.innerHTML="<span>0"+i+"</span>"+t;b.addEventListener("click",function(){go(i)});nav.appendChild(b)});
+function go(i){
+  document.querySelectorAll(".chapter").forEach(function(c,j){c.classList.toggle("on",i===j)});
+  nav.querySelectorAll("button").forEach(function(b,j){b.setAttribute("aria-current",i===j?"true":"false")});
+  try{history.replaceState(null,"","#"+i)}catch(e){}
+  window.scrollTo({top:0,behavior:"instant"});
+}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-go]");if(t)go(parseInt(t.getAttribute("data-go"),10))});
+
+/* calculator */
+var A={target:500000,disc:15,roas:2.0,avail:60,adDaily:1000,ebCost:25,ebMoq:1000,ebPrice:169,consCost:6,consPrice:29,consDev:5000,creators:20000,staff:5000,staffMonths:3,ask:150000,mixCurl:30,mixDry:15,mixBr:10,mixEb:25,mixCons:20};
+var LABEL={target:"Net sales, first 3 months ($)",disc:"Average discount (%)",roas:"Ad return (ROAS)",avail:"Share of Pro stock available for home (%)",adDaily:"Month-1 ad spend per day ($)",ebCost:"Electric brush cost per unit ($)",ebMoq:"Electric brush minimum order (units)",ebPrice:"Electric brush retail ($)",consCost:"Consumable cost per unit ($)",consPrice:"Consumable retail ($)",consDev:"Consumables development ($)",creators:"UGC, creators, collabs, events ($)",staff:"People who edit and produce, per month ($)",staffMonths:"Months of staff cost covered",ask:"Funding ask, rounded ($)",mixCurl:"Sales mix: curlers (%)",mixDry:"Sales mix: dryers (%)",mixBr:"Sales mix: Luxe brushes (%)",mixEb:"Sales mix: electric brush (%)",mixCons:"Sales mix: consumables (%)"};
+var EST={ask:1,staff:1,staffMonths:1,roas:1,disc:1,ebCost:1,ebMoq:1,consCost:1,consPrice:1,consDev:1,creators:1,adDaily:1,avail:1,ebPrice:1,mixCurl:1,mixDry:1,mixBr:1,mixEb:1,mixCons:1};
+var $=function(i){return document.getElementById(i)};
+function f(n){return "$"+Math.round(n).toLocaleString("en-US")}
+function u(n){return Math.round(n).toLocaleString("en-US")}
+function calc(){
+ var d=1-A.disc/100,av=A.avail/100;
+ var P=[{n:"Curling irons",list:129,mix:A.mixCurl,stock:1370,cost:15},{n:"Hair dryers",list:235,mix:A.mixDry,stock:1086,cost:0},{n:"Luxe brushes",list:22,mix:A.mixBr,stock:6151,cost:2.5},{n:"Electric brush (new)",list:A.ebPrice,mix:A.mixEb,stock:0,cost:A.ebCost,moq:A.ebMoq},{n:"Consumables (new)",list:A.consPrice,mix:A.mixCons,stock:0,cost:A.consCost}];
+ var tu=0,prod=0;
+ P.forEach(function(p){p.rev=A.target*p.mix/100;p.net=p.list*d;p.units=p.rev/p.net;p.have=p.stock*av;p.fromPro=Math.min(p.units,p.have);p.order=Math.max(0,p.units-p.have);if(p.moq&&p.order>0)p.order=Math.max(p.order,p.moq);p.spend=p.order*p.cost;tu+=p.units;prod+=p.spend});
+ var ads1=A.adDaily*30;
+ var parts=[{n:"Production and top-up stock",v:prod,c:"#17120F"},{n:"Consumables development",v:A.consDev,c:"#6E655D"},{n:"UGC, creators, collabs, events",v:A.creators,c:"#C9644B"},{n:"People: editing and production",v:A.staff*A.staffMonths,c:"#1E3A34"},{n:"Ads, month 1",v:ads1,c:"#D9A441"}];
+ var sub=0;parts.forEach(function(p){sub+=p.v});
+ var buf=Math.max(0,A.ask-sub);
+ [["Buffer: site, quiz, tools",.3,"#9aa89f"],["Buffer: travel",.25,"#aebab1"],["Buffer: salaries and operations",.25,"#c3cdc5"],["Buffer: unexpected",.2,"#d6ddd7"]].forEach(function(b){parts.push({n:b[0],v:buf*b[1],c:b[2]})});
+ return {P:P,parts:parts,ask:sub+buf,tu:tu,ads3:A.target/A.roas,m1:ads1*A.roas};
+}
+function render(){
+ var r=calc();
+ $("kAsk").textContent=f(r.ask);$("kUnits").textContent=u(r.tu);$("kM1").textContent=f(r.m1);$("kAds3").textContent=f(r.ads3);
+ var k=function(v){return "$"+Math.round(v/1000)+"K"};
+ $("askSide").textContent=k(r.ask);$("askTile").textContent=k(r.ask);$("askH").textContent=k(r.ask);
+ var bar="",leg="",tb="<tr><th>Item</th><th>Amount</th><th>Share</th></tr>";
+ r.parts.forEach(function(p){var pc=p.v/r.ask*100;bar+='<div style="width:'+pc+'%;background:'+p.c+'">'+(pc>9?Math.round(pc)+"%":"")+'</div>';leg+='<span><i style="background:'+p.c+'"></i>'+p.n+'</span>';tb+="<tr><td>"+p.n+"</td><td>"+f(p.v)+"</td><td>"+Math.round(pc)+"%</td></tr>"});
+ tb+="<tr><td><b>Total</b></td><td><b>"+f(r.ask)+"</b></td><td></td></tr>";
+ $("bar").innerHTML=bar;$("legend").innerHTML=leg;$("spend").innerHTML=tb;
+ var ut="<tr><th>Product</th><th>Net sales</th><th>Units</th><th>From Pro stock</th><th>To order</th><th>Cost</th></tr>";
+ r.P.forEach(function(p){ut+="<tr><td>"+p.n+"</td><td>"+f(p.rev)+"</td><td>"+u(p.units)+"</td><td>"+u(p.fromPro)+"</td><td>"+u(p.order)+"</td><td>"+f(p.spend)+"</td></tr>"});
+ $("units").innerHTML=ut;
+}
+var host=$("inputs");
+Object.keys(A).forEach(function(key){var w=document.createElement("div");w.innerHTML='<label class="'+(EST[key]?"est":"")+'">'+LABEL[key]+'</label><input type="number" step="any" value="'+A[key]+'">';w.querySelector("input").addEventListener("input",function(e){var v=parseFloat(e.target.value);A[key]=isNaN(v)?0:v;render()});host.appendChild(w)});
+render();
+var start=parseInt((location.hash||"#0").slice(1),10);go(isNaN(start)||start<0||start>5?0:start);
+</script>
+</body>
+</html>
