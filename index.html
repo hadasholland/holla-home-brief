@@ -424,7 +424,7 @@ ul.clean li{margin:7px 0}
 
     <h2>Change the assumptions</h2>
     <div class="inputs" id="inputs"></div>
-    <p class="cap">Orange labels are assumptions. Costs: curler ~$15 landed and Luxe brushes ~$2.50 landed. Electric brush and consumables are estimates until factory quotes arrive. Excludes shipping to customers, payment fees, returns and affiliate commissions, which come out of sales. Miscellaneous and buffer covers travel, salaries, operations, events and the unexpected.</p>
+    <p class="cap">Orange labels are assumptions. Costs: curler ~$15 landed and Luxe brushes ~$2.50 landed. Electric brush and consumables are estimates until factory quotes arrive. Excludes shipping to customers, payment fees, returns and affiliate commissions, which come out of sales. Miscellaneous and buffer covers travel, salaries, operations, events and the unexpected. The funding ask is the sum of all costs plus the buffer, rounded up to the next $5K, and updates as you change any number.</p>
     <div class="pager"><button class="btn ghost" data-go="3">← Products</button><button class="btn" data-go="0">Back to overview</button></div>
   </div>
 </section>
@@ -445,9 +445,9 @@ function go(i){
 document.addEventListener("click",function(e){var t=e.target.closest("[data-go]");if(t)go(parseInt(t.getAttribute("data-go"),10))});
 
 /* calculator */
-var A={target:500000,disc:15,roas:2.0,avail:60,adDaily:1000,ebCost:25,ebMoq:1000,ebPrice:169,consCost:6,consPrice:29,consDev:5000,creators:20000,staff:5000,staffMonths:3,ask:150000,mixCurl:30,mixDry:15,mixBr:10,mixEb:25,mixCons:20};
-var LABEL={target:"Net sales, first 3 months ($)",disc:"Average discount (%)",roas:"Ad return (ROAS)",avail:"Share of Pro stock available for home (%)",adDaily:"Month-1 ad spend per day ($)",ebCost:"Electric brush cost per unit ($)",ebMoq:"Electric brush minimum order (units)",ebPrice:"Electric brush retail ($)",consCost:"Consumable cost per unit ($)",consPrice:"Consumable retail ($)",consDev:"Consumables development ($)",creators:"UGC, creators, collabs, tutorial shoots ($)",staff:"People who edit and produce, per month ($)",staffMonths:"Months of staff cost covered",ask:"Funding ask, rounded ($)",mixCurl:"Sales mix: curlers (%)",mixDry:"Sales mix: dryers (%)",mixBr:"Sales mix: Luxe brushes (%)",mixEb:"Sales mix: electric brush (%)",mixCons:"Sales mix: consumables (%)"};
-var EST={ask:1,staff:1,staffMonths:1,roas:1,disc:1,ebCost:1,ebMoq:1,consCost:1,consPrice:1,consDev:1,creators:1,adDaily:1,avail:1,ebPrice:1,mixCurl:1,mixDry:1,mixBr:1,mixEb:1,mixCons:1};
+var A={target:500000,disc:15,roas:2.0,avail:60,adDaily:1000,ebCost:25,ebMoq:1000,ebPrice:169,consCost:6,consPrice:29,consDev:5000,creators:20000,staff:5000,staffMonths:3,bufferPct:17.5,mixCurl:30,mixDry:15,mixBr:10,mixEb:25,mixCons:20};
+var LABEL={target:"Net sales, first 3 months ($)",disc:"Average discount (%)",roas:"Ad return (ROAS)",avail:"Share of Pro stock available for home (%)",adDaily:"Month-1 ad spend per day ($)",ebCost:"Electric brush cost per unit ($)",ebMoq:"Electric brush minimum order (units)",ebPrice:"Electric brush retail ($)",consCost:"Consumable cost per unit ($)",consPrice:"Consumable retail ($)",consDev:"Consumables development ($)",creators:"UGC, creators, collabs, tutorial shoots ($)",staff:"People who edit and produce, per month ($)",staffMonths:"Months of staff cost covered",bufferPct:"Miscellaneous and buffer on costs (%)",mixCurl:"Sales mix: curlers (%)",mixDry:"Sales mix: dryers (%)",mixBr:"Sales mix: Luxe brushes (%)",mixEb:"Sales mix: electric brush (%)",mixCons:"Sales mix: consumables (%)"};
+var EST={bufferPct:1,staff:1,staffMonths:1,roas:1,disc:1,ebCost:1,ebMoq:1,consCost:1,consPrice:1,consDev:1,creators:1,adDaily:1,avail:1,ebPrice:1,mixCurl:1,mixDry:1,mixBr:1,mixEb:1,mixCons:1};
 var $=function(i){return document.getElementById(i)};
 function f(n){return "$"+Math.round(n).toLocaleString("en-US")}
 function u(n){return Math.round(n).toLocaleString("en-US")}
@@ -459,9 +459,10 @@ function calc(){
  var ads1=A.adDaily*30;
  var parts=[{n:"Production and top-up stock",v:prod,c:"#17120F"},{n:"Consumables development",v:A.consDev,c:"#6E655D"},{n:"UGC, creators, collabs, tutorial library shoots",v:A.creators,c:"#C9644B"},{n:"People: editing and production",v:A.staff*A.staffMonths,c:"#1E3A34"},{n:"Ads, month 1",v:ads1,c:"#D9A441"}];
  var sub=0;parts.forEach(function(p){sub+=p.v});
- var buf=Math.max(0,A.ask-sub);
+ var ask=Math.ceil(sub*(1+A.bufferPct/100)/5000)*5000;
+ var buf=ask-sub;
  parts.push({n:"Miscellaneous and buffer",v:buf,c:"#9aa89f"});
- return {P:P,parts:parts,ask:sub+buf,tu:tu,ads3:A.target/A.roas,m1:ads1*A.roas};
+ return {P:P,parts:parts,ask:ask,tu:tu,ads3:A.target/A.roas,m1:ads1*A.roas};
 }
 function render(){
  var r=calc();
