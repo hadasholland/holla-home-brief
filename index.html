@@ -424,7 +424,7 @@ ul.clean li{margin:7px 0}
 
     <h2>Change the assumptions</h2>
     <div class="inputs" id="inputs"></div>
-    <p class="cap">Orange labels are assumptions. Costs: curler ~$15 landed and Luxe brushes ~$2.50 landed. Electric brush and consumables are estimates until factory quotes arrive. Excludes shipping to customers, payment fees, returns and affiliate commissions, which come out of sales. Miscellaneous and buffer is 25% on top of the costs above and covers travel, extra team time and operations, events and the unexpected; the split shown is our proposal. The funding ask is the sum of all costs plus the buffer, rounded up to the next $5K, and updates as you change any number.</p>
+    <p class="cap">Orange labels are assumptions. Costs: curler ~$15 landed and Luxe brushes ~$2.50 landed. Electric brush and consumables are estimates until factory quotes arrive. Excludes shipping to customers, payment fees, returns and affiliate commissions, which come out of sales. Miscellaneous and buffer is 25% on top of the costs above and covers travel, extra team time and operations, events and the unexpected; the split shown is our proposal. All numbers are rounded because they are assumptions. The funding ask is the sum of all costs plus the buffer, rounded up to the next $5K, and updates as you change any number.</p>
     <div class="pager"><button class="btn ghost" data-go="3">← Products</button><button class="btn" data-go="0">Back to overview</button></div>
   </div>
 </section>
@@ -466,15 +466,24 @@ function calc(){
 }
 function render(){
  var r=calc();
- $("kAsk").textContent=f(r.ask);$("kUnits").textContent=u(r.tu);$("kM1").textContent=f(r.m1);$("kAds3").textContent=f(r.ads3);
+ var k1=function(v){return Math.round(v/1000)*1000};
+ var r50=function(v){return v<100?Math.round(v/10)*10:Math.round(v/50)*50};
+ var uu=function(v){return Math.round(v).toLocaleString("en-US")};
+ /* round every line to the nearest $1K, keep the sum equal to the ask */
+ var n=r.parts.length,sum=0,i;
+ for(i=0;i<n-1;i++){r.parts[i].rv=k1(r.parts[i].v);sum+=r.parts[i].rv}
+ var misc=r.parts[n-1];misc.rv=r.ask-sum;
+ var subs=misc.sub.map(function(b){return k1(misc.rv*b[1])});
+ var ssum=subs.reduce(function(a,b){return a+b},0);subs[subs.length-1]+=misc.rv-ssum;
+ $("kAsk").textContent=f(r.ask);$("kUnits").textContent="~"+uu(r50(r.tu));$("kM1").textContent=f(k1(r.m1));$("kAds3").textContent=f(k1(r.ads3));
  var k=function(v){return "$"+Math.round(v/1000)+"K"};
  $("askSide").textContent=k(r.ask);$("askTile").textContent=k(r.ask);$("askH").textContent=k(r.ask);
  var bar="",leg="",tb="<tr><th>Item</th><th>Amount</th><th>Share</th></tr>";
- r.parts.forEach(function(p){var pc=p.v/r.ask*100;bar+='<div style="width:'+pc+'%;background:'+p.c+'">'+(pc>9?Math.round(pc)+"%":"")+'</div>';leg+='<span><i style="background:'+p.c+'"></i>'+p.n+'</span>';tb+="<tr><td>"+p.n+"</td><td>"+f(p.v)+"</td><td>"+Math.round(pc)+"%</td></tr>";if(p.sub){p.sub.forEach(function(b){tb+='<tr><td style="padding-left:22px;color:var(--mute);font-size:13px">↳ '+b[0]+'</td><td style="color:var(--mute);font-size:13px">'+f(p.v*b[1])+"</td><td></td></tr>"})}});
+ r.parts.forEach(function(p){var pc=p.rv/r.ask*100;bar+='<div style="width:'+pc+'%;background:'+p.c+'">'+(pc>9?Math.round(pc)+"%":"")+'</div>';leg+='<span><i style="background:'+p.c+'"></i>'+p.n+'</span>';tb+="<tr><td>"+p.n+"</td><td>"+f(p.rv)+"</td><td>"+Math.round(pc)+"%</td></tr>";if(p.sub){p.sub.forEach(function(b,j){tb+='<tr><td style="padding-left:22px;color:var(--mute);font-size:13px">↳ '+b[0]+'</td><td style="color:var(--mute);font-size:13px">'+f(subs[j])+"</td><td></td></tr>"})}});
  tb+="<tr><td><b>Total</b></td><td><b>"+f(r.ask)+"</b></td><td></td></tr>";
  $("bar").innerHTML=bar;$("legend").innerHTML=leg;$("spend").innerHTML=tb;
  var ut="<tr><th>Product</th><th>Net sales</th><th>Units</th><th>From Pro stock</th><th>To order</th><th>Cost</th></tr>";
- r.P.forEach(function(p){ut+="<tr><td>"+p.n+"</td><td>"+f(p.rev)+"</td><td>"+u(p.units)+"</td><td>"+u(p.fromPro)+"</td><td>"+u(p.order)+"</td><td>"+f(p.spend)+"</td></tr>"});
+ r.P.forEach(function(p){ut+="<tr><td>"+p.n+"</td><td>"+f(k1(p.rev))+"</td><td>~"+uu(r50(p.units))+"</td><td>~"+uu(r50(p.fromPro))+"</td><td>~"+uu(r50(p.order))+"</td><td>"+f(k1(p.spend))+"</td></tr>"});
  $("units").innerHTML=ut;
 }
 var host=$("inputs");
