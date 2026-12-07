@@ -124,6 +124,39 @@ main{min-width:0}
 .tt img{width:64px;height:64px;object-fit:contain;background:#EFEEEC;mix-blend-mode:multiply;border-radius:10px;display:block}
 @media (max-width:700px){.pgrid{grid-template-columns:1fr}}
 
+
+/* products v2 */
+.key{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.key div{border-radius:16px;padding:14px 16px;color:#fff;font-size:14px;line-height:1.4}
+.key b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:2px}
+.key .e{background:#1E3A34}.key .n{background:#C9644B}
+.box{border-radius:22px;overflow:hidden;margin:20px 0;border:2px solid}
+.box.e{border-color:#1E3A34;background:var(--sage)}
+.box.n{border-color:#C9644B;background:var(--clay-soft)}
+.box>header{padding:12px 18px;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.box.e>header{background:#1E3A34}.box.n>header{background:#C9644B}
+.box>header b{font-family:var(--serif);font-weight:400;font-size:22px}
+.box>header span{font-size:13px;opacity:.9}
+.box .in{padding:14px 16px 18px}
+.sub{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--mute);margin:6px 0 8px}
+.sub:not(:first-child){margin-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pk{background:var(--paper);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pk .pic{background:#EFEEEC;border-radius:10px;height:130px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pk .pic img{height:100%;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+.pk .pic svg{height:100%;width:100%}
+.pk .pic.mock{background:linear-gradient(135deg,var(--sage),var(--sand))}
+.pk h3{font-size:17px;margin:2px 0 0;line-height:1.2}
+.pk p{font-size:13px;line-height:1.4;margin:0;color:var(--mute)}
+.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:2px}
+.ms div{background:var(--bg);border-radius:9px;padding:5px 7px;min-width:0}
+.ms small{display:block;font-size:10px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.ms b{font-family:var(--serif);font-weight:400;font-size:15px;line-height:1.2;display:block}
+.ms .q b{color:var(--clay)}
+.badge{align-self:flex-start;font-size:11px;font-weight:700;border-radius:99px;padding:1px 9px;background:#C9644B;color:#fff}
+.badge.g{background:#1E3A34}
+@media (max-width:560px){.key{grid-template-columns:1fr}.pk .pic{height:104px}.ms b{font-size:13px}.box .in{padding:12px 10px 14px}.two{gap:8px}}
+
 /* calculator */
 .bar{display:flex;height:40px;border-radius:12px;overflow:hidden;margin:12px 0}
 .bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;min-width:0;overflow:hidden}
@@ -277,23 +310,45 @@ ul.clean li{margin:7px 0}
   <div class="wrap">
     <div class="eyebrow">Chapter 3</div>
     <h1 style="font-size:clamp(32px,4.4vw,48px);margin:6px 0 12px">The products: what we have, and what we develop</h1>
-    <p>We separate products into three groups: ones we already have and know work, products we need to develop for the home user, and existing products that may work and that we will test. Margins are gross (retail minus landed cost in the US), before shipping to the customer, payment fees, discounts and ads.</p>
+    <p>Two types of products. Margins are gross (retail minus landed cost in the US), before shipping to the customer, payment fees, discounts and ads.</p>
 
-    <div class="group"><div class="eyebrow">Group 1 · Already in our line</div><h2 style="margin-top:6px">Products we already sell, ready for the home user</h2></div>
-    <div class="pgrid">
-      <div class="pc"><div class="pic"><img src="img/polish.jpg" alt="HOLLA Luxe Polish No. 2 brush"></div>
-        <h3>Luxe Polish N°2</h3><p>The slick-back, polished-look brush. Could go viral.</p>
-        <table class="rows"><tr><td>Retail</td><td>$29</td></tr><tr><td>Landed cost</td><td>~$2.50</td></tr><tr><td>Gross margin</td><td>~91%</td></tr></table></div>
-      <div class="pc"><div class="pic"><img src="img/curler.jpg" alt="HOLLA Luxe Wave curling iron"></div>
-        <h3>Luxe Wave curling iron</h3><p>Our hero tool. Heats fast, light in the hand, made for travel.</p>
-        <table class="rows"><tr><td>Retail</td><td>$129</td></tr><tr><td>Landed cost</td><td>~$15</td></tr><tr><td>Gross margin</td><td>~88%</td></tr></table></div>
+    <div class="key">
+      <div class="e"><b>Existing products</b>Already developed and in stock. We sell them to the home user as they are.</div>
+      <div class="n"><b>New products</b>We need to develop these for the home user. This is where most of the new cost is.</div>
     </div>
-    <p class="cap">These are examples. We have more products in the line, and we will go through them one by one to see what fits the home user.</p>
 
-    <div class="group"><div class="eyebrow">Group 2 · To develop for the home user</div><h2 style="margin-top:6px">New products built for her</h2></div>
-    <div class="pgrid">
-      <div class="pc must wide"><span class="tag new">Must have · comes first</span>
-        <div class="pic mock" style="height:230px"><svg viewBox="0 0 320 210" role="img" aria-label="Concept mockup of two HOLLA consumable products">
+    <div class="box e">
+      <header><b>Existing products</b><span>In stock, ready to sell</span></header>
+      <div class="in">
+        <div class="sub">Examples from our line</div>
+        <div class="two">
+          <div class="pk"><div class="pic"><img src="img/polish.jpg" alt="HOLLA Luxe Polish No. 2 brush" style="mix-blend-mode:normal"></div>
+            <h3>Luxe Polish N°2</h3><p>Slick-back brush. Could go viral.</p>
+            <div class="ms"><div><small>Retail</small><b>$29</b></div><div><small>Cost</small><b>~$2.50</b></div><div><small>Margin</small><b>~91%</b></div></div></div>
+          <div class="pk"><div class="pic"><img src="img/curler.jpg" alt="HOLLA Luxe Wave curling iron"></div>
+            <h3>Luxe Wave curling iron</h3><p>Our hero tool. Light, fast, travel-ready.</p>
+            <div class="ms"><div><small>Retail</small><b>$129</b></div><div><small>Cost</small><b>~$15</b></div><div><small>Margin</small><b>~88%</b></div></div></div>
+        </div>
+        <p class="cap" style="margin:8px 0 0">These are examples. We have more products in the line and will go through them one by one.</p>
+
+        <div class="sub">May work for the home user · we test them on HOLLA Pro's current stock</div>
+        <div class="two">
+          <div class="pk"><div class="pic"><img src="img/flex.jpg" alt="Flex Power hair dryer"></div>
+            <h3>Flex Power dryer</h3><p>Folds for travel. If it takes off, first to restock.</p>
+            <div class="ms"><div><small>Retail</small><b>$257</b></div><div><small>Cost</small><b>~$27+</b></div><div><small>Margin</small><b>up to ~89%</b></div></div></div>
+          <div class="pk"><div class="pic"><img src="img/crimper.jpg" alt="Volume and Sleek crimper"></div>
+            <h3>Volume &amp; Sleek crimper</h3><p>The tool that started HOLLA. Needs education at home.</p>
+            <div class="ms"><div><small>Retail</small><b>$134</b></div><div><small>Cost</small><b>~$12</b></div><div><small>Margin</small><b>~90%</b></div></div></div>
+        </div>
+        <p class="cap" style="margin:8px 0 0">Not sure they will work for a home user, but they use stock we already hold, so testing is low risk.</p>
+      </div>
+    </div>
+
+    <div class="box n">
+      <header><b>New products</b><span>To develop for the home user</span></header>
+      <div class="in">
+        <div class="two">
+          <div class="pk"><span class="badge">Must have · comes first</span><div class="pic mock"><svg viewBox="0 0 320 210" role="img" aria-label="Concept mockup of two HOLLA consumable products">
  <g>
   <rect x="62" y="30" width="26" height="22" rx="4" fill="#17120F"/><rect x="48" y="26" width="54" height="9" rx="4" fill="#17120F"/>
   <rect x="45" y="52" width="60" height="130" rx="14" fill="#1E3A34"/>
@@ -307,11 +362,9 @@ ul.clean li{margin:7px 0}
   <text x="210" y="150" fill="#F6F1EA" font-size="6.5" text-anchor="middle" font-family="DM Sans,sans-serif" letter-spacing="1">VOLUME SPRAY</text>
  </g>
 </svg></div>
-        <h3>Consumables: 2 to 4 simple products</h3>
-        <p>Products that run out and bring her back, such as a polish gel that pairs with the Luxe Polish brush and a volume product for fine hair, used together with our tools. We start with two. White label, not custom development, so we can move fast. We choose by what people search on Google and what is moving at Sephora. Unit cost and minimums are being quoted.</p>
-        <p class="cap" style="margin:0">Concept mockup, not the final design.</p></div>
-      <div class="pc wide"><span class="tag new">Optional · the main production cost</span>
-        <div class="pic mock" style="height:230px"><svg viewBox="0 0 320 210" role="img" aria-label="Concept mockup of a HOLLA electric styling brush">
+            <h3>Consumables</h3><p>2 to 4 simple products that run out and bring her back, such as a polish gel and a volume spray. Start with 2. White label.</p>
+            <div class="ms"><div><small>Launch</small><b>2 items</b></div><div class="q"><small>Cost</small><b>quote pending</b></div><div class="q"><small>Minimum</small><b>quote pending</b></div></div></div>
+          <div class="pk"><span class="badge">Optional</span><div class="pic mock"><svg viewBox="0 0 320 210" role="img" aria-label="Concept mockup of a HOLLA electric styling brush">
  <rect x="150" y="96" width="26" height="100" rx="13" fill="#17120F"/>
  <rect x="154" y="120" width="18" height="6" rx="3" fill="#C9644B"/>
  <g transform="translate(163 70)">
@@ -322,19 +375,13 @@ ul.clean li{margin:7px 0}
   <circle r="20" fill="#1E3A34"/>
  </g>
 </svg></div>
-        <h3>Electric styling brush</h3>
-        <p>A Dyson-style brush dryer, the easiest way to style hair at home.</p>
-        <table class="rows"><tr><td>Planned retail</td><td>$150-200</td></tr><tr><td class="est">Estimated landed cost (quote pending)</td><td class="est">$20-30</td></tr><tr><td class="est">Minimum order (quote pending)</td><td class="est">500-1,000 units</td></tr></table>
-        <p class="cap" style="margin:0">Concept mockup, not the final design.</p></div>
+            <h3>Electric styling brush</h3><p>A Dyson-style brush dryer, the easiest way to style hair at home.</p>
+            <div class="ms"><div><small>Retail</small><b>$150-200</b></div><div class="q"><small>Cost est.</small><b>$20-30</b></div><div class="q"><small>Minimum</small><b>500-1,000</b></div></div></div>
+        </div>
+        <p class="cap" style="margin:8px 0 0">Concept mockups, not final designs. Consumables are chosen by what people search on Google and what is moving at Sephora.</p>
+      </div>
     </div>
 
-    <div class="group"><div class="eyebrow">Group 3 · Existing products that may work</div><h2 style="margin-top:6px">We will test them, not bet on them</h2></div>
-    <p>These products can be tested on HOLLA Pro's current stock. They may not work for a home user, but they use stock we already hold, so testing them is low risk. If one takes off, it is the first to restock for home.</p>
-    <div class="tbl"><table class="tt">
-      <tr><th></th><th>Product</th><th>Retail</th><th>Cost</th><th>Note</th></tr>
-      <tr><td><img src="img/flex.jpg" alt="Flex Power hair dryer"></td><td><b>Flex Power hair dryer</b></td><td>$257</td><td>~$27+</td><td>Folds for travel. Cost is before shipping and other costs.</td></tr>
-      <tr><td><img src="img/crimper.jpg" alt="Volume and Sleek crimper"></td><td><b>Volume &amp; Sleek crimper</b></td><td>$134</td><td>~$12</td><td>The tool that started HOLLA. Needs market education for a home user.</td></tr>
-    </table></div>
     <div class="pager"><button class="btn ghost" data-go="2">← The plan</button><button class="btn" data-go="4">What it costs →</button></div>
   </div>
 </section>
