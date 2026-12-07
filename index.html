@@ -424,7 +424,7 @@ ul.clean li{margin:7px 0}
 
     <h2>Change the assumptions</h2>
     <div class="inputs" id="inputs"></div>
-    <p class="cap">Orange labels are assumptions. Costs: curler ~$15 landed and Luxe brushes ~$2.50 landed. Electric brush and consumables are estimates until factory quotes arrive. Excludes shipping to customers, payment fees, returns and affiliate commissions, which come out of sales. Miscellaneous and buffer covers travel, salaries, operations, events and the unexpected. The funding ask is the sum of all costs plus the buffer, rounded up to the next $5K, and updates as you change any number.</p>
+    <p class="cap">Orange labels are assumptions. Costs: curler ~$15 landed and Luxe brushes ~$2.50 landed. Electric brush and consumables are estimates until factory quotes arrive. Excludes shipping to customers, payment fees, returns and affiliate commissions, which come out of sales. Miscellaneous and buffer is 25% on top of the costs above and covers travel, extra team time and operations, events and the unexpected; the split shown is our proposal. The funding ask is the sum of all costs plus the buffer, rounded up to the next $5K, and updates as you change any number.</p>
     <div class="pager"><button class="btn ghost" data-go="3">← Products</button><button class="btn" data-go="0">Back to overview</button></div>
   </div>
 </section>
@@ -445,7 +445,7 @@ function go(i){
 document.addEventListener("click",function(e){var t=e.target.closest("[data-go]");if(t)go(parseInt(t.getAttribute("data-go"),10))});
 
 /* calculator */
-var A={target:500000,disc:15,roas:2.0,avail:60,adDaily:1000,ebCost:25,ebMoq:1000,ebPrice:169,consCost:6,consPrice:29,consDev:5000,creators:20000,staff:5000,staffMonths:3,bufferPct:17.5,mixCurl:30,mixDry:15,mixBr:10,mixEb:25,mixCons:20};
+var A={target:500000,disc:15,roas:2.0,avail:60,adDaily:1000,ebCost:25,ebMoq:1000,ebPrice:169,consCost:6,consPrice:29,consDev:5000,creators:20000,staff:5000,staffMonths:3,bufferPct:25,mixCurl:30,mixDry:15,mixBr:10,mixEb:25,mixCons:20};
 var LABEL={target:"Net sales, first 3 months ($)",disc:"Average discount (%)",roas:"Ad return (ROAS)",avail:"Share of Pro stock available for home (%)",adDaily:"Month-1 ad spend per day ($)",ebCost:"Electric brush cost per unit ($)",ebMoq:"Electric brush minimum order (units)",ebPrice:"Electric brush retail ($)",consCost:"Consumable cost per unit ($)",consPrice:"Consumable retail ($)",consDev:"Consumables development ($)",creators:"UGC, creators, collabs, tutorial shoots ($)",staff:"People who edit and produce, per month ($)",staffMonths:"Months of staff cost covered",bufferPct:"Miscellaneous and buffer on costs (%)",mixCurl:"Sales mix: curlers (%)",mixDry:"Sales mix: dryers (%)",mixBr:"Sales mix: Luxe brushes (%)",mixEb:"Sales mix: electric brush (%)",mixCons:"Sales mix: consumables (%)"};
 var EST={bufferPct:1,staff:1,staffMonths:1,roas:1,disc:1,ebCost:1,ebMoq:1,consCost:1,consPrice:1,consDev:1,creators:1,adDaily:1,avail:1,ebPrice:1,mixCurl:1,mixDry:1,mixBr:1,mixEb:1,mixCons:1};
 var $=function(i){return document.getElementById(i)};
@@ -461,7 +461,7 @@ function calc(){
  var sub=0;parts.forEach(function(p){sub+=p.v});
  var ask=Math.ceil(sub*(1+A.bufferPct/100)/5000)*5000;
  var buf=ask-sub;
- parts.push({n:"Miscellaneous and buffer",v:buf,c:"#9aa89f"});
+ parts.push({n:"Miscellaneous and buffer",v:buf,c:"#9aa89f",sub:[["Travel: factory visits, shoots, meetings",.25],["Salaries and operations: extra team time, tools",.30],["Events: community meetups and launch",.20],["Unexpected: price changes, delays, reorders",.25]]});
  return {P:P,parts:parts,ask:ask,tu:tu,ads3:A.target/A.roas,m1:ads1*A.roas};
 }
 function render(){
@@ -470,7 +470,7 @@ function render(){
  var k=function(v){return "$"+Math.round(v/1000)+"K"};
  $("askSide").textContent=k(r.ask);$("askTile").textContent=k(r.ask);$("askH").textContent=k(r.ask);
  var bar="",leg="",tb="<tr><th>Item</th><th>Amount</th><th>Share</th></tr>";
- r.parts.forEach(function(p){var pc=p.v/r.ask*100;bar+='<div style="width:'+pc+'%;background:'+p.c+'">'+(pc>9?Math.round(pc)+"%":"")+'</div>';leg+='<span><i style="background:'+p.c+'"></i>'+p.n+'</span>';tb+="<tr><td>"+p.n+"</td><td>"+f(p.v)+"</td><td>"+Math.round(pc)+"%</td></tr>"});
+ r.parts.forEach(function(p){var pc=p.v/r.ask*100;bar+='<div style="width:'+pc+'%;background:'+p.c+'">'+(pc>9?Math.round(pc)+"%":"")+'</div>';leg+='<span><i style="background:'+p.c+'"></i>'+p.n+'</span>';tb+="<tr><td>"+p.n+"</td><td>"+f(p.v)+"</td><td>"+Math.round(pc)+"%</td></tr>";if(p.sub){p.sub.forEach(function(b){tb+='<tr><td style="padding-left:22px;color:var(--mute);font-size:13px">↳ '+b[0]+'</td><td style="color:var(--mute);font-size:13px">'+f(p.v*b[1])+"</td><td></td></tr>"})}});
  tb+="<tr><td><b>Total</b></td><td><b>"+f(r.ask)+"</b></td><td></td></tr>";
  $("bar").innerHTML=bar;$("legend").innerHTML=leg;$("spend").innerHTML=tb;
  var ut="<tr><th>Product</th><th>Net sales</th><th>Units</th><th>From Pro stock</th><th>To order</th><th>Cost</th></tr>";
