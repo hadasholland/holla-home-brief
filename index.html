@@ -31,21 +31,22 @@ p{margin:10px 0}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700}
 
 /* layout */
-.shell{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
-.side{position:sticky;top:0;height:100vh;padding:28px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px;background:var(--bg)}
-.logo{height:46px;width:auto;align-self:flex-start}
+.shell{display:block;min-height:100vh}
+.side{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:10px 28px;border-bottom:1px solid var(--line);background:var(--bg)}
+.logo{height:38px;width:auto;flex:0 0 auto}
 .logo.dark{display:none}
 @media (prefers-color-scheme:dark){.logo.light{display:none}.logo.dark{display:block}}
-nav{display:flex;flex-direction:column;gap:2px}
-nav button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:baseline;padding:10px 12px;border-radius:10px;color:var(--mute);font-weight:500;font-size:15px}
+nav{display:flex;flex-direction:row;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:baseline;padding:9px 14px;border-radius:999px;white-space:nowrap;color:var(--mute);font-weight:500;font-size:15px}
 nav button span{font-family:var(--serif);font-size:13px;opacity:.7;min-width:20px}
 nav button:hover{background:var(--sand);color:var(--ink)}
 nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
 nav button:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
-.ask{margin-top:auto;background:var(--forest);color:#F6F1EA;border-radius:16px;padding:16px}
+.ask{margin-left:auto;flex:0 0 auto;background:var(--forest);color:#F6F1EA;border-radius:999px;padding:7px 16px;display:flex;gap:10px;align-items:baseline}
 @media (prefers-color-scheme:dark){.ask{color:#14110F}}
-.ask small{display:block;opacity:.75;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.ask b{font-family:var(--serif);font-size:34px;font-weight:400;line-height:1.1}
+.ask small{display:inline;opacity:.75;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ask b{font-family:var(--serif);font-size:20px;font-weight:400;line-height:1.1}
 main{min-width:0}
 .chapter{display:none;animation:in .45s ease both}
 .chapter.on{display:block}
@@ -76,8 +77,10 @@ main{min-width:0}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0}
 .shots img{width:100%;border-radius:14px;display:block;border:1px solid var(--line)}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
-.btn{all:unset;cursor:pointer;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn{all:unset;cursor:pointer;background:var(--clay);color:#fff;padding:16px 30px;border-radius:999px;font-weight:700;font-size:17px;box-shadow:0 8px 22px rgba(201,100,75,.35);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(201,100,75,.45)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:12px 20px;font-size:15px;box-shadow:none}
+.btn.ghost:hover{transform:none;background:var(--sand);box-shadow:none}
 .btn:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
 
 /* flow */
@@ -181,12 +184,11 @@ ul.clean li{margin:7px 0}
 
 /* mobile */
 @media (max-width:900px){
-  .shell{grid-template-columns:1fr}
-  .side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;gap:12px;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
-  .logo{height:30px;flex:0 0 auto}
-  nav{flex-direction:row;gap:4px}
-  nav button{white-space:nowrap;padding:8px 12px}
+  .side{gap:10px;padding:8px 14px}
+  .logo{height:30px}
+  nav button{padding:8px 12px}
   .ask{display:none}
+  .btn{padding:14px 22px;font-size:16px}
   .wrap{padding:36px 18px 28px}
   .hero{min-height:480px}.hero .in{padding:32px 18px}
 }
