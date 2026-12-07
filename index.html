@@ -415,7 +415,7 @@ ul.clean li{margin:7px 0}
     <div class="tbl"><table id="spend"></table></div>
 
     <h2>What we need to sell and make</h2>
-    <p>Existing HOLLA Pro stock is used first. Stock is shared with the pro business, so only part of it is counted for home.</p>
+    <p>This is the stock needed for 3 months of sales at the target above. Existing HOLLA Pro stock is used first. Stock is shared with the pro business, so only part of it is counted for home.</p>
     <div class="tbl"><table id="units"></table></div>
 
     <div class="warn"><b>Inventory comes from HOLLA Pro.</b> The plan starts from stock HOLLA Pro already holds, so there is little upfront production for existing products, which lowers risk. If Home becomes a separate company, we need a model: either Home buys the stock at cost and Pro is restocked later, or the stock goes back to Pro. To decide with Finance.</div>
@@ -457,7 +457,7 @@ function calc(){
  var tu=0,prod=0;
  P.forEach(function(p){p.rev=A.target*p.mix/100;p.net=p.list*d;p.units=p.rev/p.net;p.have=p.stock*av;p.fromPro=Math.min(p.units,p.have);p.order=Math.max(0,p.units-p.have);if(p.moq&&p.order>0)p.order=Math.max(p.order,p.moq);p.spend=p.order*p.cost;tu+=p.units;prod+=p.spend});
  var ads1=A.adDaily*30;
- var parts=[{n:"Production and top-up stock",v:prod,c:"#17120F"},{n:"Consumables development",v:A.consDev,c:"#6E655D"},{n:"UGC, creators, collabs, tutorial library shoots",v:A.creators,c:"#C9644B"},{n:"People: editing and production",v:A.staff*A.staffMonths,c:"#1E3A34"},{n:"Ads, month 1",v:ads1,c:"#D9A441"}];
+ var parts=[{n:"Stock for 3 months of sales (~$500K): production and top-up",v:prod,c:"#17120F"},{n:"Consumables development",v:A.consDev,c:"#6E655D"},{n:"UGC, creators, collabs, tutorial library shoots",v:A.creators,c:"#C9644B"},{n:"People: editing and production",v:A.staff*A.staffMonths,c:"#1E3A34"},{n:"Ads, month 1",v:ads1,c:"#D9A441"}];
  var sub=0;parts.forEach(function(p){sub+=p.v});
  var ask=Math.ceil(sub*(1+A.bufferPct/100)/5000)*5000;
  var buf=ask-sub;
@@ -473,8 +473,9 @@ function render(){
  var n=r.parts.length,sum=0,i;
  for(i=0;i<n-1;i++){r.parts[i].rv=k1(r.parts[i].v);sum+=r.parts[i].rv}
  var misc=r.parts[n-1];misc.rv=r.ask-sum;
- var subs=misc.sub.map(function(b){return k1(misc.rv*b[1])});
- var ssum=subs.reduce(function(a,b){return a+b},0);subs[subs.length-1]+=misc.rv-ssum;
+ var T=5000,E=13000,U=5000,S=misc.rv-(T+E+U);
+ if(S<0){var sc=Math.max(0,misc.rv)/(T+E+U);T=k1(T*sc);E=k1(E*sc);U=misc.rv-T-E;S=0}
+ var subs=[T,S,E,U];
  $("kAsk").textContent=f(r.ask);$("kUnits").textContent="~"+uu(r50(r.tu));$("kM1").textContent=f(k1(r.m1));$("kAds3").textContent=f(k1(r.ads3));
  var k=function(v){return "$"+Math.round(v/1000)+"K"};
  $("askSide").textContent=k(r.ask);$("askTile").textContent=k(r.ask);$("askH").textContent=k(r.ask);
