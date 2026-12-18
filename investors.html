@@ -70,6 +70,34 @@ li{margin:2px 0}
 .foot{font-size:8.4px;color:var(--mute);line-height:1.35;margin-top:9px}
 .foot a{color:inherit}
 .tw{overflow-x:auto}
+
+/* airy v2 */
+body{font-size:13.4px;line-height:1.55}
+h2{font-size:24px;margin-bottom:6px}
+.page{padding:.4in .55in .35in}
+.hero{display:block;padding:24px 28px;margin-bottom:6px}
+.hero h1{font-size:44px;margin:4px 0 8px}
+.hero p{font-size:14.5px;max-width:520px}
+.sec.big{margin-top:24px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.three b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05}
+.three span{color:var(--mute);font-size:12px}
+.box{border-radius:16px;padding:12px;border:2px solid}
+.box.ex{border-color:#1E3A34;background:var(--sage)}
+.box.nw{border-color:var(--clay);background:var(--clay-soft)}
+.box .tag{margin-bottom:8px;font-size:10px;padding:2px 10px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pics div{background:var(--paper);border-radius:10px;padding:6px;text-align:center}
+.pics img{width:100%;height:118px;object-fit:contain;background:#EFEEEC;mix-blend-mode:multiply;border-radius:8px;display:block}
+.pics img.wide{object-fit:contain;mix-blend-mode:normal;background:transparent}
+.box.nw .pics{grid-template-columns:1.7fr 1fr}
+.pics span{display:block;font-size:10.5px;color:var(--ink);margin-top:5px;line-height:1.25}
+.mini{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 11px;font-size:11.4px;color:var(--mute);line-height:1.35}
+.mini b{display:block;color:var(--ink);font-size:12.6px;margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:11.2px}
+.kit img{height:128px}
+.bars{height:86px}
 @media print{
   body{background:none}
   @page{size:Letter;margin:0}
@@ -90,136 +118,112 @@ li{margin:2px 0}
 </style>
 </head>
 <body>
-
 <section class="page" id="p1">
   <div class="top"><img src="img/logo-black.svg" alt="HOLLA Hair"><span>Investor summary · December 2026</span></div>
 
   <div class="hero">
-    <div>
-      <div class="eyebrow" style="color:#F2D5CB">The vision</div>
-      <h1>Professional hair, <em>at home</em></h1>
-      <p style="margin-top:10px">HOLLA Home brings the tools and tutorials that bridal hairstylists swear by to the woman who wants great hair without a salon visit every time.</p>
-    </div>
-    <div class="quote">She can do it herself, with the right tools and a tutorial that walks her through every step.</div>
+    <div class="eyebrow" style="color:#F2D5CB">The vision</div>
+    <h1>Professional hair, <em>at home</em></h1>
+    <p>She can do great hair by herself, with the tools the pros use and a tutorial that walks her through every step. No salon visit every time.</p>
   </div>
 
-  <div class="sec" style="margin-top:0">
-    <div class="eyebrow">Where we are today</div>
-    <h2>HOLLA Pro: a hair tools brand built on a community</h2>
-    <div class="row" style="grid-template-columns:1.15fr 1fr;align-items:stretch">
+  <div class="sec big">
+    <div class="eyebrow">HOLLA today</div>
+    <h2>A hair tools brand built on a community of hairstylists</h2>
+    <div class="row" style="grid-template-columns:1fr 1fr;align-items:center;gap:22px;margin-top:10px">
       <div>
-        <p>HOLLA Hair makes lightweight, travel-friendly, ergonomic hair tools for bridal and event hairstylists. The founder styled 782 brides before building the tools she wished she had.</p>
-        <ul>
-          <li><b>A community</b> of stylists in New York, Australia and Los Angeles, with Europe next</li>
-          <li><b>HOLLA Academy:</b> hairstyle tutorials taught by leading bridal stylists</li>
-          <li><b>Events:</b> our New York event for stylists sold out fast, with close to 180 tickets sold</li>
-          <li><b>Built almost without paid ads,</b> through content, stylists and collaborations</li>
-        </ul>
+        <p>HOLLA makes lightweight, travel-friendly, ergonomic tools for bridal and event hairstylists. The founder styled 782 brides before building the tools she wished she had.</p>
+        <p>Around the tools we built a community, an academy of tutorials taught by leading stylists, and events. We grew almost without paid ads.</p>
       </div>
       <div class="photo"><img src="img/ny-room.jpg" alt="HOLLA event in New York"></div>
     </div>
-    <div class="stats">
-      <div class="stat"><b>~$580K</b><span>Sales in 2026 to date: ~$400K online store plus $181K events and community</span></div>
-      <div class="stat"><b>+82%</b><span>Online sales growth, last 90 days vs the 90 before. Orders up 33%</span></div>
-      <div class="stat"><b>4.3x</b><span>Events and community revenue, $181K in 2026 vs $42.3K in 2025</span></div>
-      <div class="stat"><b>~90%</b><span>Gross margin on core tools (curling iron ~88%, Luxe Polish brush ~91%)</span></div>
-      <div class="stat"><b>~$130K</b><span>Ticket revenue from a single New York event</span></div>
-      <div class="stat"><b>In stock</b><span>Products developed and inventory already paid for, thousands of units</span></div>
+    <div class="three">
+      <div><b>~$580K</b><span>sales in 2026</span></div>
+      <div><b>+82%</b><span>growth in the last 90 days</span></div>
+      <div><b>Sold out</b><span>our New York event for stylists</span></div>
     </div>
   </div>
 
-  <div class="sec">
-    <div class="eyebrow">What we want</div>
-    <h2>Take the same brand to the woman at home</h2>
-    <p>We start with the line we already have, then add new products built for the home user.</p>
-    <div class="tw"><table style="margin-top:6px">
-      <tr><th></th><th>Product</th><th>Type</th><th class="n">Retail</th><th class="n">Cost</th><th class="n">Margin</th></tr>
-      <tr><td><img src="img/polish.jpg" alt=""></td><td><b>Luxe Polish N°2</b> brush</td><td><span class="tag e">Existing</span></td><td class="n">$29</td><td class="n">~$2.50</td><td class="n">~91%</td></tr>
-      <tr><td><img src="img/curler.jpg" alt=""></td><td><b>Luxe Wave</b> curling iron</td><td><span class="tag e">Existing</span></td><td class="n">$129</td><td class="n">~$15</td><td class="n">~88%</td></tr>
-      <tr><td><img src="img/mockup-consumables.png" alt="" style="object-fit:cover;mix-blend-mode:normal"></td><td><b>Frizz Primer, Volume Primer, Polish Gel</b> with heat protection</td><td><span class="tag n">New</span></td><td class="n">~$29</td><td class="n">White label</td><td class="n">High</td></tr>
-      <tr><td><img src="img/kit-blowdry.png" alt="" style="object-fit:cover;mix-blend-mode:normal"></td><td><b>Electric styling brush</b></td><td><span class="tag n">New</span></td><td class="n">$150-200</td><td class="n">$20-30 est.</td><td class="n">~85%</td></tr>
-    </table></div>
-    <p class="cap" style="margin-top:4px">Gross margin = retail minus landed cost, before shipping to the customer, fees, discounts and ads. Costs for new products are estimates until factory quotes arrive.</p>
+  <div class="sec big">
+    <div class="eyebrow">Where we are going</div>
+    <h2>The same brand, now for the woman at home</h2>
+    <p>We start with the products we already sell, and add new ones made for her.</p>
+    <div class="row" style="grid-template-columns:.8fr 1.2fr;gap:14px;margin-top:10px">
+      <div class="box ex">
+        <div class="tag e">Already in our line</div>
+        <div class="pics"><div><img src="img/polish.jpg" alt=""><span>Luxe Polish brush</span></div><div><img src="img/curler.jpg" alt=""><span>Luxe Wave curling iron</span></div></div>
+      </div>
+      <div class="box nw">
+        <div class="tag n">New, made for home</div>
+        <div class="pics"><div><img class="wide" src="img/mockup-consumables.png" alt=""><span>Frizz Primer, Volume Primer, Polish Gel</span></div><div><img src="img/mockup-ebrush.png" alt=""><span>Electric styler, interchangeable heads</span></div></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="page" id="p2">
   <div class="top"><img src="img/logo-black.svg" alt="HOLLA Hair"><span>Investor summary · page 2</span></div>
 
-  <div class="eyebrow">How the products work together</div>
+  <div class="eyebrow">Products that work together</div>
   <h2>Sets that raise the order and bring her back</h2>
-  <div class="row r3" style="margin-top:6px">
-    <div class="kit"><img src="img/kit-blowdry.png" alt="Electric brush with Volume Primer"><div><h3>The Blow-dry set</h3><p>Electric styling brush plus Volume Primer for root lift and heat protection</p></div></div>
-    <div class="kit"><img src="img/kit-sleek.png" alt="Luxe Polish brush with Frizz Primer"><div><h3>The Sleek set</h3><p>Luxe Polish brush plus Frizz Primer for a smooth, polished look</p></div></div>
-    <div class="kit"><img src="img/kit-trio.png" alt="Two Luxe Polish brushes with Polish Gel"><div><h3>The Polish trio</h3><p>Luxe Polish N°1 and N°2 plus Polish Gel for a slick, sleek hold</p></div></div>
+  <div class="row r3" style="margin-top:10px">
+    <div class="kit"><img src="img/kit-blowdry.png" alt=""><div><h3>Blow-dry set</h3><p>Electric styler and Volume Primer</p></div></div>
+    <div class="kit"><img src="img/kit-sleek.png" alt=""><div><h3>Sleek set</h3><p>Luxe Polish brush and Frizz Primer</p></div></div>
+    <div class="kit"><img src="img/kit-trio.png" alt=""><div><h3>Polish trio</h3><p>Two Luxe Polish brushes and Polish Gel</p></div></div>
   </div>
-  <p class="cap" style="margin-top:4px">Concept mockups, not final packaging.</p>
 
-  <div class="sec">
-    <div class="eyebrow">Marketing and message</div>
+  <div class="sec big">
+    <div class="eyebrow">How she finds us</div>
     <h2>"You can do this yourself"</h2>
-    <div class="row r2">
-      <div>
-        <p>She does not need a salon every time. She gets precise tools and a tutorial that walks her through it. Our tutorial library, organized by hair type and occasion, is the product's heart.</p>
-        <p style="margin-top:6px">Her path: a hair quiz, a tutorial that fits her, then the tools and primers that match.</p>
-      </div>
-      <ul style="margin:0">
-        <li><b>Our stylists</b> sell to their own clients through an affiliate commission</li>
-        <li><b>Our events</b> and community of stylists</li>
-        <li><b>Social media and organic content</b></li>
-        <li><b>Paid social</b> with many creatives, testing many customer types, and creators working mainly on affiliate</li>
-        <li><b>Upside not in the plan:</b> wholesale, with retailers like Ulta, Sephora and Sally Beauty</li>
-      </ul>
+    <p>The message, and the tutorial library behind it, is simple: she does not need a salon every time.</p>
+    <div class="row" style="grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px">
+      <div class="mini"><b>Our stylists</b>sell to their clients, with an affiliate commission</div>
+      <div class="mini"><b>Our events</b>and our community</div>
+      <div class="mini"><b>Social and organic</b>content that teaches</div>
+      <div class="mini"><b>Paid and creators</b>many creatives, creators on affiliate</div>
     </div>
   </div>
 
-  <div class="sec">
+  <div class="sec big">
     <div class="eyebrow">Year one</div>
-    <h2>Plan: about $4.4M in the first 12 months</h2>
-    <div class="row" style="grid-template-columns:1.15fr 1fr;align-items:start">
+    <div class="row" style="grid-template-columns:1fr 1.1fr;gap:24px;align-items:center">
+      <div>
+        <h2 style="font-size:46px;margin-bottom:4px">~$4.4M</h2>
+        <p>Plan for the first 12 months. About $500K in the first 3 months, then growing to $500K a month.</p>
+        <p class="cap">An illustrative ramp, direct-to-consumer only. Wholesale with retailers like Ulta, Sephora and Sally Beauty is extra upside, not in the plan.</p>
+      </div>
       <div>
         <div class="bars" id="bars"></div>
         <div class="axis" id="axis"></div>
-        <p class="cap" style="margin-top:6px">About $500K in the first 3 months, growing to $500K a month. Illustrative monthly ramp, direct-to-consumer only, wholesale not included. A plan, not a forecast.</p>
       </div>
-      <div>
-        <table>
-          <tr><th>Brand</th><th>Revenue and outcome</th></tr>
-          <tr><td><b>HOLLA today</b></td><td>~$0.58M in 2026, pro tools only</td></tr>
-          <tr><td><b>Crown Affair</b></td><td>Reported ~$20M revenue in 2024<sup>1</sup></td></tr>
-          <tr><td><b>Ouai</b></td><td>Projected >$50M net sales in 2021, >$80M in 2022. P&amp;G agreed to acquire<sup>2</sup></td></tr>
-          <tr><td><b>Drybar</b></td><td>Hair-care products business bought by Helen of Troy for $255M<sup>3</sup></td></tr>
-        </table>
-        <p class="cap" style="margin-top:4px">Focused styling brands reach tens of millions, and strategic buyers pay for them.</p>
-      </div>
+    </div>
+    <div class="chips">
+      <span><b>Crown Affair</b> reported ~$20M revenue in 2024<sup>1</sup></span>
+      <span><b>Ouai</b> projected $50M+ in 2021, then P&amp;G agreed to acquire<sup>2</sup></span>
+      <span><b>Drybar</b> hair care sold for $255M<sup>3</sup></span>
     </div>
   </div>
 
-  <div class="sec">
+  <div class="sec big">
     <div class="ask">
       <div><small>The ask</small><b>$160K</b></div>
       <div>
-        <div class="use">
-          <i style="width:36%;background:#F6F1EA"></i><i style="width:3%;background:#9aa89f"></i><i style="width:13%;background:#C9644B"></i><i style="width:9%;background:#7aa08f"></i><i style="width:19%;background:#D9A441"></i><i style="width:20%;background:#6E655D"></i>
-        </div>
+        <div class="use"><i style="width:36%;background:#F6F1EA"></i><i style="width:31%;background:#C9644B"></i><i style="width:13%;background:#7aa08f"></i><i style="width:20%;background:#6E655D"></i></div>
         <div class="leg">
-          <span><i style="background:#F6F1EA"></i>Stock for 3 months of sales ~$58K</span>
-          <span><i style="background:#9aa89f"></i>Primer development $5K</span>
-          <span><i style="background:#C9644B"></i>Creators, UGC, collabs, tutorial shoots $20K</span>
-          <span><i style="background:#7aa08f"></i>Team $15K</span>
-          <span><i style="background:#D9A441"></i>Month-1 ads $30K</span>
-          <span><i style="background:#6E655D"></i>Travel, events, operations and buffer $32K</span>
+          <span><i style="background:#F6F1EA"></i>Stock for 3 months of sales $58K</span>
+          <span><i style="background:#C9644B"></i>Creators and month-1 ads $50K</span>
+          <span><i style="background:#7aa08f"></i>Team and primer development $20K</span>
+          <span><i style="background:#6E655D"></i>Operations and buffer $32K</span>
         </div>
-        <p style="margin-top:6px;font-size:11.5px">Funds the launch and the first month of ads. The goal is about $500K of sales in the first 3 months, with later growth funded by sales.</p>
       </div>
     </div>
   </div>
 
   <div class="foot">
-    Sources: <sup>1</sup> <a href="https://www.beautyindependent.com/crown-affair-series-c-stride-consumer-partners-fuel-next-phase-sephora-growth/">Beauty Independent</a>, reported revenue; <a href="https://www.modernretail.co/operations/how-crown-affairs-ceo-took-the-brand-into-sephora-and-beyond-to-capture-more-of-hair-cares-market/">Modern Retail</a>, March 2025.
-    <sup>2</sup> <a href="https://news.yahoo.com/p-g-acquire-jen-atkin-215725219.html">WWD via Yahoo</a>, December 2021, industry projections.
+    <sup>1</sup> <a href="https://www.beautyindependent.com/crown-affair-series-c-stride-consumer-partners-fuel-next-phase-sephora-growth/">Beauty Independent</a>, reported.
+    <sup>2</sup> <a href="https://news.yahoo.com/p-g-acquire-jen-atkin-215725219.html">WWD via Yahoo</a>, Dec 2021, industry projections.
     <sup>3</sup> <a href="https://www.adweek.com/commerce/helen-of-troy-to-acquire-drybar-for-255-million/">Adweek</a>.
-    HOLLA figures are from company dashboards (Shopify and Stripe), 2026 to date.
+    HOLLA figures: Shopify and Stripe dashboards, 2026 to date. Mockups are concepts, not final packaging.
   </div>
 </section>
 
