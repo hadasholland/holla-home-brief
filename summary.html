@@ -18,10 +18,11 @@ h2{font-size:34px;text-align:center}
 h3{font-size:17px;letter-spacing:.03em}
 p{margin:5px 0}
 .sub{text-align:center;font-weight:700;font-size:14px;margin:6px 0 0}
-.page{width:8.5in;min-height:11in;margin:18px auto;background:var(--bg);padding:0 .5in .3in;position:relative}
+.page{width:8.5in;min-height:11in;margin:18px auto;background:var(--bg);padding:0 .5in .62in;position:relative}
 .strip{background:var(--ink);color:#fff;margin:0 -.5in;text-align:center;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;padding:7px 0}
 .head{text-align:center;padding:10px 0 6px;border-bottom:1px solid var(--ink);margin:0 -.5in 14px}
 .head img{height:40px}
+.head a{display:inline-block}
 .sec{border-top:1px solid var(--ink);margin-top:12px;padding-top:10px}
 .sec.first{border-top:0;margin-top:0;padding-top:0}
 .banner{border-radius:14px;overflow:hidden;height:142px}
@@ -52,7 +53,7 @@ p{margin:5px 0}
 .pics img.wide{mix-blend-mode:normal;background:transparent}
 .pics span{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:5px;line-height:1.25}
 .kit{background:#fff;border-radius:14px;overflow:hidden;text-align:center}
-.kit img{display:block;width:100%;height:104px;object-fit:contain;background:#EFEEEC}
+.kit img{display:block;width:100%;height:92px;object-fit:contain;background:#EFEEEC}
 .kit div{padding:8px 10px 11px}
 .kit h3{margin-bottom:3px}
 .kit p{font-size:11.2px;color:var(--mute);margin:0}
@@ -77,6 +78,9 @@ p{margin:5px 0}
 .leg span i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
 .foot{font-size:8.4px;color:var(--mute);line-height:1.35;margin-top:8px}
 .foot a{color:inherit}
+.pfoot{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:#fff;text-align:center;padding:11px 10px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.pfoot a{color:#fff;text-decoration:none;margin:0 16px}
+.pfoot a:hover{text-decoration:underline}
 @media print{
   body{background:none}
   @page{size:Letter;margin:0}
@@ -99,7 +103,7 @@ p{margin:5px 0}
 <body>
 
 <section class="page" id="p1">
-  <div class="head"><img src="img/logo-black.svg" alt="HOLLA Hair"></div>
+  <div class="head"><a href="https://holla-hair.com"><img src="img/logo-black.svg" alt="HOLLA Hair"></a></div>
 
   <div class="banner"><img src="img/banner-v2.jpg" alt=""></div>
   <h1 class="title">Professional hair, at home</h1>
@@ -134,7 +138,7 @@ p{margin:5px 0}
 </section>
 
 <section class="page" id="p2">
-  <div class="head"><img src="img/logo-black.svg" alt="HOLLA Hair"></div>
+  <div class="head"><a href="https://holla-hair.com"><img src="img/logo-black.svg" alt="HOLLA Hair"></a></div>
 
   <h2>Products that work together</h2>
   <p class="sub">Sets that raise the order and bring her back</p>
@@ -148,7 +152,7 @@ p{margin:5px 0}
     <h2>How she finds us</h2>
     <p class="sub">"You can do this yourself"</p>
     <div class="row" style="grid-template-columns:.85fr 1.15fr;gap:20px;align-items:center;margin-top:12px">
-      <div class="photo"><img src="img/stylist-action.jpg" alt="A stylist at work in a HOLLA Academy tutorial" style="height:150px;object-position:center 30%"></div>
+      <div class="photo"><img src="img/stylist-action.jpg" alt="A stylist at work in a HOLLA Academy tutorial" style="height:128px;object-position:center 30%"></div>
       <div>
         <p>Our message is simple: she does not need a salon every time. She gets precise tools and a tutorial that walks her through it, matched to her hair type and the occasion.</p>
         <p>We reach her through our own stylists, who sell to their clients with an affiliate commission, through our events and community, and through organic social content that teaches. On top of that we run paid social with many creatives, and creators who work mainly on affiliate.</p>
@@ -192,6 +196,8 @@ p{margin:5px 0}
     <sup>3</sup> <a href="https://www.adweek.com/commerce/helen-of-troy-to-acquire-drybar-for-255-million/">Adweek</a>.
     HOLLA figures: Shopify and Stripe dashboards, 2026 to date. Mockups are concepts, not final packaging.
   </div>
+
+  <div class="pfoot"><a href="https://holla-hair.com">holla-hair.com</a><a href="https://www.instagram.com/hollahair.pro/">Instagram @hollahair.pro</a></div>
 </section>
 
 <script>
