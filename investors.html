@@ -20,33 +20,35 @@ p{margin:5px 0}
 .sub{text-align:center;font-weight:700;font-size:14px;margin:6px 0 0}
 .page{width:8.5in;min-height:11in;margin:18px auto;background:var(--bg);padding:0 .5in .3in;position:relative}
 .strip{background:var(--ink);color:#fff;margin:0 -.5in;text-align:center;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;padding:7px 0}
-.head{text-align:center;padding:12px 0 8px;border-bottom:1px solid var(--ink);margin:0 -.5in 14px}
+.head{text-align:center;padding:10px 0 6px;border-bottom:1px solid var(--ink);margin:0 -.5in 14px}
 .head img{height:40px}
-.sec{border-top:1px solid var(--ink);margin-top:15px;padding-top:13px}
+.sec{border-top:1px solid var(--ink);margin-top:12px;padding-top:10px}
 .sec.first{border-top:0;margin-top:0;padding-top:0}
-.banner{border-radius:14px;overflow:hidden;height:150px}
-.banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%}
-.title{text-align:center;font-size:60px;line-height:1;margin:14px 0 4px}
+.banner{border-radius:14px;overflow:hidden;height:142px}
+.banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.title{text-align:center;font-size:50px;line-height:1;margin:10px 0 2px}
 .row{display:grid;gap:14px}
 .r3{grid-template-columns:repeat(3,1fr)}
 .photo{border-radius:14px;overflow:hidden}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
-.three{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;text-align:center}
+.three{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;text-align:center;background:var(--ink);color:#fff;border-radius:14px;padding:10px 8px}
 .three div{padding:4px 8px}
-.three div+div{border-left:1px solid var(--ink)}
-.three b{display:block;font-family:var(--head);font-weight:400;font-size:44px;line-height:1;letter-spacing:.02em}
-.three span{color:var(--mute);font-size:11.5px}
+.three div+div{border-left:1px solid rgba(255,255,255,.35)}
+.three b{display:block;font-family:var(--head);font-weight:400;font-size:36px;line-height:1;letter-spacing:.02em}
+.three span{color:#D9D3C7;font-size:11.5px}
 .pill{display:inline-block;border:1px solid var(--ink);border-radius:6px;padding:5px 14px;font-weight:700;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:#fff;color:var(--ink)}
 .pill.solid{background:var(--ink);color:#fff}
-.box{border-radius:14px;padding:12px;border:1px solid var(--ink)}
+.box{border-radius:14px;padding:10px 12px;border:1px solid var(--ink)}
 .box.ex{background:#fff}
 .box.nw{background:var(--ink)}
 .box .pill{margin-bottom:9px}
 .box.nw .pill{background:#fff;color:var(--ink)}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.box.nw .pics{grid-template-columns:1.7fr 1fr}
+.box.nw .pics{grid-template-columns:2fr 1fr}
+.pics.four{grid-template-columns:repeat(4,1fr)}
+.pics.four img{height:72px}
 .pics div{background:#fff;border-radius:10px;padding:6px;text-align:center}
-.pics img{width:100%;height:100px;object-fit:contain;background:#fff;mix-blend-mode:multiply;border-radius:8px;display:block}
+.pics img{width:100%;height:94px;object-fit:contain;background:#fff;mix-blend-mode:multiply;border-radius:8px;display:block}
 .pics img.wide{mix-blend-mode:normal;background:transparent}
 .pics span{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:5px;line-height:1.25}
 .kit{background:#fff;border-radius:14px;overflow:hidden;text-align:center}
@@ -99,18 +101,15 @@ p{margin:5px 0}
 <section class="page" id="p1">
   <div class="head"><img src="img/logo-black.svg" alt="HOLLA Hair"></div>
 
-  <div class="banner"><img src="img/paris-banner.jpg" alt=""></div>
+  <div class="banner"><img src="img/banner-v2.jpg" alt=""></div>
   <h1 class="title">Professional hair, at home</h1>
 
   <div class="sec">
     <h2>HOLLA today</h2>
     <p class="sub">A hair tools brand built on a community of hairstylists</p>
-    <div class="row" style="grid-template-columns:1fr 1fr;align-items:center;gap:22px;margin-top:12px">
-      <div>
-        <p>HOLLA makes lightweight, travel-friendly, ergonomic tools for bridal and event hairstylists.</p>
-        <p>Around the tools we built a community, an academy of tutorials taught by leading stylists, and events. Our growth came from the community and from organic social media.</p>
-      </div>
-      <div class="photo"><img src="img/holla-today.jpg" alt="Bridal hairstyle" style="height:170px"></div>
+    <div style="max-width:6in;margin:10px auto 0;text-align:center">
+      <p>HOLLA makes lightweight, travel-friendly, ergonomic tools for bridal and event hairstylists.</p>
+      <p>Around the tools we built a community, an academy of tutorials taught by leading stylists, and events. Our growth came from the community and from organic social media.</p>
     </div>
     <div class="three">
       <div><b>~$45K</b><span>sales per month</span></div>
@@ -123,15 +122,13 @@ p{margin:5px 0}
     <h2>Where we are going</h2>
     <p class="sub">The same brand, now for the woman at home</p>
     <p style="text-align:center">We start with the products we already sell, and add new ones made for her.</p>
-    <div class="row" style="grid-template-columns:.8fr 1.2fr;gap:14px;margin-top:10px">
-      <div class="box ex">
-        <span class="pill">Already in our line</span>
-        <div class="pics"><div><img src="img/polish.jpg" alt=""><span>Luxe Polish brush</span></div><div><img src="img/curler.jpg" alt=""><span>Luxe Wave curling iron</span></div></div>
-      </div>
-      <div class="box nw">
-        <span class="pill">New, made for home</span>
-        <div class="pics"><div><img class="wide" src="img/mockup-consumables.png" alt=""><span>Frizz Primer, Volume Primer, Polish Gel</span></div><div><img src="img/mockup-ebrush.png" alt=""><span>Electric styler, interchangeable heads</span></div></div>
-      </div>
+    <div class="box ex" style="margin-top:10px">
+      <span class="pill">Already in our line · examples</span>
+      <div class="pics four"><div><img src="img/polish.jpg" alt="" style="mix-blend-mode:normal"><span>Luxe Polish brush</span></div><div><img src="img/curler.jpg" alt=""><span>Luxe Wave curling iron</span></div><div><img src="img/flex.jpg" alt=""><span>Flex Power dryer</span></div><div><img src="img/crimper.jpg" alt=""><span>Volume &amp; Sleek crimper</span></div></div>
+    </div>
+    <div class="box nw" style="margin-top:10px">
+      <span class="pill">New, made for home</span>
+      <div class="pics"><div><img class="wide" src="img/mockup-consumables.png" alt=""><span>Frizz Primer, Volume Primer, Polish Gel</span></div><div><img src="img/mockup-ebrush.png" alt=""><span>Electric styler, interchangeable heads</span></div></div>
     </div>
   </div>
 </section>
@@ -151,7 +148,7 @@ p{margin:5px 0}
     <h2>How she finds us</h2>
     <p class="sub">"You can do this yourself"</p>
     <div class="row" style="grid-template-columns:.85fr 1.15fr;gap:20px;align-items:center;margin-top:12px">
-      <div class="photo"><img src="img/tutorial-blowout.jpg" alt="HOLLA Academy tutorial" style="height:150px"></div>
+      <div class="photo"><img src="img/stylist-action.jpg" alt="A stylist at work in a HOLLA Academy tutorial" style="height:150px;object-position:center 30%"></div>
       <div>
         <p>Our message is simple: she does not need a salon every time. She gets precise tools and a tutorial that walks her through it, matched to her hair type and the occasion.</p>
         <p>We reach her through our own stylists, who sell to their clients with an affiliate commission, through our events and community, and through organic social content that teaches. On top of that we run paid social with many creatives, and creators who work mainly on affiliate.</p>
